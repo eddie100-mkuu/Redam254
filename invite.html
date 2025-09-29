@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Invite Friends</title>
+	<!-- Google Fonts: Montserrat for better heading -->
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+	<style>
+		body {
+			font-family: 'Segoe UI', Arial, sans-serif;
+			background: #001f3f;
+			min-height: 100vh;
+			margin: 0;
+			padding: 0;
+			width: 100vw;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: flex-start;
+		}
+		.logo-bar {
+			text-align: center;
+			margin: 32px 0 18px 0;
+		}
+		.logo-bar img {
+			height: 48px;
+			border-radius: 10px;
+			box-shadow: 0 2px 8px #333;
+		}
+		.invite-container {
+			background: linear-gradient(100deg, #0a2342 0%, #193c6b 60%, #005bea 100%);
+			border-radius: 16px;
+			box-shadow: 0 6px 32px 0 #003366cc, 0 1.5px 12px #00c6ff55;
+			padding: 30px 24px 24px 24px;
+			min-width: 260px;
+			max-width: 420px;
+			width: 90vw;
+			text-align: center;
+			margin: 0 auto 32px auto;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+		}
+		.invite-title {
+			color: #4fc3f7;
+			font-size: 1.7rem;
+			font-weight: 700;
+			letter-spacing: 1px;
+			margin: 0 0 18px 0;
+			text-shadow: 1px 2px 8px #000a;
+			text-align: center;
+		}
+		.invite-link-box {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			margin-bottom: 18px;
+			width: 100%;
+		}
+		.invite-link {
+			flex: 1;
+			padding: 8px 10px;
+			border-radius: 6px;
+			border: 1.5px solid #0074d9;
+			background: #f8faff;
+			font-size: 1em;
+		}
+		.copy-btn {
+			background: #0074d9;
+			color: #fff;
+			border: none;
+			border-radius: 6px;
+			padding: 8px 16px;
+			font-weight: bold;
+			cursor: pointer;
+			transition: background 0.2s;
+		}
+		.copy-btn:active {
+			background: #005bea;
+		}
+		#copyMsg {
+			color: #4caf50;
+			min-height: 18px;
+			font-size: 0.98em;
+		}
+		@media (max-width: 600px) {
+			.invite-container { padding: 18px 6vw; }
+			.invite-title { font-size: 1.2rem; }
+		}
+		/* Downline heading enhanced style */
+		.downline-heading {
+			font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+			font-size: 1.45em;
+			font-weight: 1000;
+			background: linear-gradient(90deg, #4fc3f7 10%, #005bea 90%);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+			text-fill-color: transparent;
+			margin-bottom: 38px;
+			text-align: center;
+			letter-spacing: 2.5px;
+			width: 100%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 16px;
+		}
+		.bottom-nav {
+			position: fixed;
+			left: 0; right: 0; bottom: 0;
+			width: 100vw;
+			background: #fff;
+			box-shadow: 0 -2px 16px #0002;
+			display: flex;
+			justify-content: space-around;
+			align-items: center;
+			padding: 4px 0 2px 0;
+			z-index: 1000;
+		}
+		.nav-btn {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			background: #fff;
+			border: none;
+			border-radius: 10px;
+			box-shadow: 0 2px 8px #e0e0e0;
+			padding: 4px 10px 2px 10px;
+			margin: 0 1px;
+			text-decoration: none;
+			color: #333;
+			font-weight: 600;
+			font-size: 0.92em;
+			transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+		}
+		.nav-btn:hover, .nav-btn.active {
+			background: #f0f4ff;
+			color: #007bff;
+			box-shadow: 0 4px 16px #b3d1ff;
+		}
+		.nav-icon {
+			font-size: 1.2em;
+			margin-bottom: 1px;
+			display: block;
+			padding: 3px;
+		}
+		.nav-label {
+			font-size: 0.85em;
+			margin-top: 1px;
+			display: block;
+		}
+		.nav-home .nav-icon { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); border-radius: 50%; }
+		.nav-task .nav-icon { background: linear-gradient(135deg, #fcb69f 0%, #ffecd2 100%); border-radius: 50%; }
+		.nav-team .nav-icon { background: linear-gradient(135deg, #cfd9df 0%, #e2ebf0 100%); border-radius: 50%; }
+		.nav-mine .nav-icon { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); border-radius: 50%; }
+	</style>
+</head>
+<body>
+	<div class="logo-bar">
+		<img src="https://www.w3schools.com/html/pic_trulli.jpg" alt="Redam Logo" />
+	</div>
+	<div class="invite-container">
+		<div class="invite-title">Invite Friends</div>
+		<div class="invite-link-box">
+			<input id="inviteLink" class="invite-link" type="text" readonly>
+			<button id="copyInviteBtn" class="copy-btn">Copy Link</button>
+		</div>
+		<div id="copyMsg"></div>
+		<div style="margin: 24px 0 0 0; width: 100%;">
+			<div style="background: #fff; border-radius: 12px; box-shadow: 0 2px 12px #0074d922; padding: 18px 10px 10px 10px;">
+				   <div class="downline-heading">
+					   <span style="vertical-align:middle; display:inline-block; margin-right:10px;">
+						   <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;">
+							   <circle cx="19" cy="19" r="19" fill="#4fc3f7"/>
+							   <path d="M19 10a5 5 0 1 1 0 10a5 5 0 0 1 0-10zm0 12c-4.418 0-8 2.239-8 5v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2c0-2.761-3.582-5-8-5z" fill="#fff"/>
+						   </svg>
+					   </span>
+					   MY DOWNLINES
+				   </div>
+				   <div id="downlineTotal" class="downline-total" style="margin: 10px auto 0 auto; display:inline-flex; align-items:center; font-size:1.13em; font-weight:900; background:linear-gradient(90deg,#005bea 0%,#ffe066 100%); color:#fff; border-radius:18px; padding:6px 22px; box-shadow:0 2px 12px #005bea88; letter-spacing:1.2px;">
+					   <svg width="26" height="26" viewBox="0 0 26 26" fill="none" style="margin-right:9px;">
+						   <circle cx="13" cy="13" r="13" fill="#005bea"/>
+						   <path d="M13 7a6 6 0 1 1 0 12a6 6 0 0 1 0-12z" fill="#ffe066"/>
+						   <path d="M13 10.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 0 1 0-5z" fill="#fff"/>
+					   </svg>
+					   <span id="downlineTotalText" style="color:#fff; font-weight:900;">0</span>
+				   </div>
+				   </div>
+
+				<div style="margin-bottom: 12px;">
+					<div style="font-weight: 900; color: #fff; font-size: 1.45em; margin-bottom: 7px; letter-spacing:1px; text-shadow:0 2px 12px #005bea99; font-family:'Montserrat','Segoe UI',Arial,sans-serif;">Level 1 Subordinates</div>
+					<table id="level1Table" style="width:100%; border-collapse:collapse; margin-bottom:10px;">
+						<thead><tr style="background:#e3f2fd;"><th style="padding:6px 4px; border-radius:6px 0 0 6px;">Phone</th><th>Level</th><th>Date Joined</th></tr></thead>
+						<tbody></tbody>
+					</table>
+				</div>
+				<div style="margin-bottom: 12px;">
+					<div style="font-weight: 900; color: #fff; font-size: 1.45em; margin-bottom: 7px; letter-spacing:1px; text-shadow:0 2px 12px #005bea99; font-family:'Montserrat','Segoe UI',Arial,sans-serif;">Level 2 Subordinates</div>
+					<table id="level2Table" style="width:100%; border-collapse:collapse; margin-bottom:10px;">
+						<thead><tr style="background:#e3f2fd;"><th style="padding:6px 4px; border-radius:6px 0 0 6px;">Phone</th><th>Level</th><th>Date Joined</th></tr></thead>
+						<tbody></tbody>
+					</table>
+				</div>
+				<div>
+					<div style="font-weight: 900; color: #fff; font-size: 1.45em; margin-bottom: 7px; letter-spacing:1px; text-shadow:0 2px 12px #005bea99; font-family:'Montserrat','Segoe UI',Arial,sans-serif;">Level 3 Subordinates</div>
+					<table id="level3Table" style="width:100%; border-collapse:collapse; margin-bottom:10px;">
+						<thead><tr style="background:#e3f2fd;"><th style="padding:6px 4px; border-radius:6px 0 0 6px;">Phone</th><th>Level</th><th>Date Joined</th></tr></thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+	<nav class="bottom-nav">
+		<a href="dashboard.html" class="nav-btn nav-home"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></a>
+		<a href="tasks.html" class="nav-btn nav-task"><span class="nav-icon">🗂️</span><span class="nav-label">Tasks</span></a>
+		<a href="invite.html" class="nav-btn nav-team active"><span class="nav-icon">👥</span><span class="nav-label">Team</span></a>
+		<a href="profile.html" class="nav-btn nav-mine"><span class="nav-icon">👤</span><span class="nav-label">Mine</span></a>
+	</nav>
+	<script>
+	// Get logged in user
+	function getLoggedInUser() {
+		try {
+			return JSON.parse(localStorage.getItem('loggedInUser'));
+		} catch { return null; }
+	}
+	// Generate invite link
+	function getInviteLink(username) {
+		var url = window.location.origin + window.location.pathname.replace('invite.html','register.html');
+		return url + '?inviter=' + encodeURIComponent(username);
+	}
+	// Render invite link
+	function renderInviteLink() {
+		var user = getLoggedInUser();
+		if (!user) {
+			document.getElementById('inviteLink').value = 'Please log in to get your invite link.';
+			return;
+		}
+		var inviteLink = getInviteLink(user.username);
+		document.getElementById('inviteLink').value = inviteLink;
+	}
+	// Copy invite link
+	document.getElementById('copyInviteBtn').onclick = function() {
+		var link = document.getElementById('inviteLink').value;
+		navigator.clipboard.writeText(link).then(function() {
+			document.getElementById('copyMsg').textContent = 'Copied!';
+			setTimeout(function(){ document.getElementById('copyMsg').textContent = ''; }, 1200);
+		});
+	};
+	renderInviteLink();
+
+	// --- Downline List Logic ---
+	// Assume users are stored in localStorage as 'users' (array of user objects)
+	// Each user: { username, phone, inviter, dateJoined }
+	function getAllUsers() {
+		try {
+			return JSON.parse(localStorage.getItem('users')) || [];
+		} catch { return []; }
+	}
+	function getDownlines(username, level) {
+		// Level 1: direct, Level 2: invited by Level 1, Level 3: invited by Level 2
+		let users = getAllUsers();
+		if (level === 1) {
+			return users.filter(u => u.inviter === username);
+		}
+		if (level === 2) {
+			let level1 = getDownlines(username, 1).map(u => u.username);
+			return users.filter(u => level1.includes(u.inviter));
+		}
+		if (level === 3) {
+			let level2 = getDownlines(username, 2).map(u => u.username);
+			return users.filter(u => level2.includes(u.inviter));
+		}
+		return [];
+	}
+	function renderDownlineTable(level, tableId) {
+		let user = getLoggedInUser();
+		if (!user) return;
+		let downlines = getDownlines(user.username, level);
+		let tbody = document.querySelector(`#${tableId} tbody`);
+		tbody.innerHTML = '';
+		if (downlines.length === 0) {
+			let tr = document.createElement('tr');
+			let td = document.createElement('td');
+			td.colSpan = 3;
+			td.style.textAlign = 'center';
+			td.style.color = '#aaa';
+			td.textContent = 'No members yet';
+			tr.appendChild(td);
+			tbody.appendChild(tr);
+			return;
+		}
+		downlines.forEach(u => {
+			let tr = document.createElement('tr');
+			let phoneTd = document.createElement('td');
+			phoneTd.textContent = u.phone || '-';
+			let levelTd = document.createElement('td');
+			levelTd.textContent = level;
+			let dateTd = document.createElement('td');
+			dateTd.textContent = u.dateJoined || '-';
+			tr.appendChild(phoneTd);
+			tr.appendChild(levelTd);
+			tr.appendChild(dateTd);
+			tbody.appendChild(tr);
+		});
+	}
+	function renderAllDownlines() {
+		renderDownlineTable(1, 'level1Table');
+		renderDownlineTable(2, 'level2Table');
+		renderDownlineTable(3, 'level3Table');
+		// Show total subordinates
+		let user = getLoggedInUser();
+		if (!user) return;
+		let l1 = getDownlines(user.username, 1).length;
+		let l2 = getDownlines(user.username, 2).length;
+		let l3 = getDownlines(user.username, 3).length;
+		let total = l1 + l2 + l3;
+		document.getElementById('downlineTotalText').textContent = total;
+	}
+	document.addEventListener('DOMContentLoaded', renderAllDownlines);
+	</script>
+</body>
+</html>

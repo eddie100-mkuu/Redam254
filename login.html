@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #0a2342;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 400px;
+            margin: 60px auto;
+            background: #fff;
+            padding: 36px 30px 30px 30px;
+            border-radius: 18px;
+            box-shadow: 0 4px 32px #001f3f44, 0 1.5px 12px #4fc3f755;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -60px; left: -60px;
+            width: 180px; height: 180px;
+            background: radial-gradient(circle at 60% 40%, #4fc3f7cc 0%, #fff0 80%);
+            z-index: 0;
+        }
+        .container::after {
+            content: '';
+            position: absolute;
+            bottom: -60px; right: -60px;
+            width: 160px; height: 160px;
+            background: radial-gradient(circle at 40% 60%, #0074d9bb 0%, #fff0 80%);
+            z-index: 0;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 24px;
+            color: #fff;
+            font-size: 2.1em;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            background: linear-gradient(90deg, #4fc3f7 30%, #0074d9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+            text-shadow: 0 4px 24px #0074d955, 0 1.5px 6px #4fc3f755;
+            position: relative;
+            z-index: 1;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%; padding: 12px; margin: 8px 0 16px 0; border: 1.5px solid #0074D9; border-radius: 8px;
+            background: #f8faff; color: #222; font-size: 1.13em; font-weight: bold;
+            box-shadow: 0 2px 8px #0074d922;
+        }
+        .remember {
+            display: flex; align-items: center; margin-bottom: 16px; font-weight: bold; color: #0074d9;
+        }
+        .remember input[type="checkbox"] { margin-right: 8px; accent-color: #0074d9; }
+        button {
+            width: 100%; padding: 14px; background: linear-gradient(90deg,#0074D9 60%,#005bea 100%);
+            color: #fff; border: none; border-radius: 8px; font-size: 1.18em; font-weight: 900; cursor: pointer;
+            box-shadow: 0 4px 16px #0074d955, 0 1.5px 6px #4fc3f755;
+            letter-spacing: 1.5px;
+            transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+            margin-top: 8px;
+            z-index: 1;
+        }
+        button:hover {
+            background: linear-gradient(90deg,#005bea 60%,#0074D9 100%);
+            box-shadow: 0 8px 32px #0074d955;
+            transform: scale(1.03);
+        }
+    .link { text-align: center; margin-top: 16px; font-weight: bold; }
+    .link a { color: #0074d9; text-decoration: none; font-weight: bold; }
+    .link a:hover { text-decoration: underline; color: #4fc3f7; }
+    label { font-weight: bold; color: #0074d9; }
+    #message { font-weight: bold; font-size: 1.08em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="text-align:center; margin-bottom: 18px;">
+            <img src="https://www.w3schools.com/html/pic_trulli.jpg" alt="Redam Logo" style="height: 60px; border-radius: 10px; box-shadow: 0 2px 8px #333;">
+        </div>
+        <h2>Login</h2>
+        <form id="loginForm">
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <div class="remember">
+                <input type="checkbox" id="remember">
+                <label for="remember">Remember me</label>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+        <div id="message" style="text-align:center;margin-top:10px;"></div>
+        <div class="link">
+            Don't have an account? <a href="register.html">Register</a>
+        </div>
+    </div>
+</body>
+<script>
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var username = document.getElementById('username').value.trim();
+    var password = document.getElementById('password').value.trim();
+    var messageDiv = document.getElementById('message');
+    if (!username || !password) {
+        messageDiv.style.color = 'red';
+        messageDiv.textContent = 'Please fill in all fields.';
+        return;
+    }
+    // Check credentials against all registered users in localStorage
+    var users = JSON.parse(localStorage.getItem('users') || '[]');
+    var foundUser = users.find(function(u) {
+        return u.username === username && u.password === password;
+    });
+    if (!foundUser) {
+        messageDiv.style.color = 'red';
+        messageDiv.textContent = 'Incorrect username or password.';
+        return;
+    }
+    // Optionally, store logged-in user info in localStorage
+    localStorage.setItem('loggedInUser', JSON.stringify(foundUser));
+    messageDiv.style.color = 'green';
+    messageDiv.textContent = 'Login successful! Redirecting...';
+    setTimeout(function() {
+        window.location.href = 'dashboard.html';
+    }, 1000);
+});
+</script>
+</html>

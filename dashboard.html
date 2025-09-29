@@ -1,0 +1,333 @@
+
+
+</script>
+<div style="width: 100vw; min-height: 100vh; margin: 0; background: #001f3f; padding: 0; border-radius: 0; box-shadow: none; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;">
+	<div class="logo-bar" style="text-align: center; margin: 32px 0 18px 0;">
+		<img src="https://www.w3schools.com/html/pic_trulli.jpg" alt="Redam Logo" style="height: 48px; border-radius: 10px; box-shadow: 0 2px 8px #333;" />
+		</div>
+	
+	<div style="display: flex; align-items: center; justify-content: center; margin-bottom: 22px;">
+		<div style="background: linear-gradient(100deg, #0a2342 0%, #193c6b 60%, #005bea 100%); border-radius: 16px; box-shadow: 0 6px 32px 0 #003366cc, 0 1.5px 12px #00c6ff55; padding: 10px 36px; min-width: 260px; max-width: 420px; text-align: center;">
+			<h2 style="color: #4fc3f7; font-size: 1.7rem; font-weight: 700; letter-spacing: 1px; margin: 0; text-shadow: 1px 2px 8px #000a; text-align: center;">Dashboard</h2>
+		</div>
+	</div>
+	<div style="width: 100vw; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0; padding: 0;">
+		<video id="videoPreview" controls autoplay loop style="width:100vw; height:38vw; min-height:220px; max-height:420px; display:block; border-radius:0; margin: 0 0 18px 0; background:#000; object-fit:cover;">
+			   <source id="defaultVideoSource" src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+			   Your browser does not support the video tag.
+		</video>
+	</div>
+	<div id="accountBalance" style="margin:18px 0 0 0; text-align:center; font-size:1.2em; font-weight:bold; color:#ffe066;">
+		Account Balance: Ksh <span id="balanceValue">0.00</span>
+	</div>
+	<div style="margin: 18px 0 0 0; max-width: 700px; text-align:center; display:flex; align-items:center; justify-content:center; gap:10px;">
+		<span style="display:inline-flex; align-items:center; justify-content:center; height:36px; width:36px; background:linear-gradient(135deg,#00c6ff 0%,#0072ff 100%); border-radius:50%; box-shadow:0 2px 8px #0002; margin-right:8px;">
+			<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+				<circle cx="12" cy="12" r="10" fill="#fff"/>
+				<path d="M12 7.5a1.25 1.25 0 1 1 0 2.5a1.25 1.25 0 0 1 0-2.5zm-1.1 4.2c0-.55.45-1 1-1h.2c.55 0 1 .45 1 1v4.3c0 .55-.45 1-1 1h-.2c-.55 0-1-.45-1-1v-4.3z" fill="#0074D9"/>
+			</svg>
+		</span>
+		<marquee behavior="scroll" direction="left" scrollamount="6" style="font-size:1.08em; color:#fff; background:linear-gradient(90deg,#0074D9 0%,#00c6ff 100%); border-radius:999px; padding:10px 28px; display:inline-block; width:80%; box-shadow:0 2px 12px #0074d966,0 1.5px 6px #00c6ff44; font-weight:600; letter-spacing:0.5px;">
+			Welcome to your dashboard! <span style='color:#ffe066;'>Please ensure your account details are up to date.</span> <span style='color:#ffd6e0;'>Contact support for any assistance.</span>
+		</marquee>
+	</div>
+	<!-- Team, Tasks, Group, Support buttons -->
+	<div style="display: flex; flex-direction: column; align-items: center; margin: 32px 0 0 0; gap: 16px; width: 100%; max-width: 900px;">
+		<div style="display: flex; justify-content: center; gap: 24px; width: 100%; flex-wrap: wrap;">
+			<button id="depositBtn" href="deposit.html" class="feature-btn feature-deposit small-btn" style="flex:1 1 120px; min-width:110px;"><span class="feature-icon small-icon">💰</span>Deposit</button>
+			<button id="withdrawBtn" href="withdraw.html"feature-btn feature-withdraw small-btn" style="flex:1 1 120px; min-width:110px;"><span class="feature-icon small-icon">🏧</span>Withdraw</button>
+			<button id="giftBtn" href="giftcode.html"feature-btn feature-gift small-btn" style="flex:1 1 120px; min-width:110px;"><span class="feature-icon small-icon">🎁</span>Gift Code</button>
+			<button id="aboutBtn" href="about.html" class="feature-btn feature-about small-btn" style="flex:1 1 120px; min-width:110px;"><span class="feature-icon small-icon">ℹ️</span>About</button>
+		</div>
+		<div style="display: flex; justify-content: center; gap: 24px; width: 100%; flex-wrap: wrap; margin-top: 8px;">
+			<button id="teamBtn" href="invite.html" class="feature-btn feature-team small-btn" style="flex:1 1 120px; min-width:110px;"><span class="feature-icon small-icon">👥</span>Team</button>
+			<button id="tasksBtn" href="tasks.html" class="feature-btn feature-tasks small-btn" style="flex:1 1 120px; min-width:110px;"><span class="feature-icon small-icon">📝</span>Tasks</button>
+			<button id="groupBtn" href="https://chat.whatsapp.com/DEwvgI0ljX26fmZyHLtWMi?mode=ems_copy_c"class="feature-btn feature-group small-btn" style="flex:1 1 120px; min-width:110px;"><span class="feature-icon small-icon">👥</span>Group</button>
+			<button id="supportBtn" href="0769887112"class="feature-btn feature-support small-btn" style="flex:1 1 120px; min-width:110px;"><span class="feature-icon small-icon">🛟</span>Support</button>
+		</div>
+	</div>
+		<!-- Transaction Marquee (member list) -->
+		<div style="width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; margin: 0;">
+			<div id="memberListMarqueeWrapper" style="width:100vw; display:flex; align-items:center; justify-content:center; margin: 0 0 18px 0;">
+				<marquee id="memberListMarquee" behavior="scroll" direction="left" scrollamount="7" style="font-size:1.02em; color:#fff; background:linear-gradient(90deg,#43c6ac 0%,#0074D9 100%); border-radius:999px; padding:7px 18px; display:inline-block; width:70vw; max-width:700px; box-shadow:0 2px 12px #0074d966,0 1.5px 6px #00c6ff44; font-weight:600; letter-spacing:0.5px;">
+					<!-- Members will be injected here -->
+				</marquee>
+			</div>
+		</div>
+
+		<!-- 5-Segment Spin Wheel Section (immediately after transaction marquee) -->
+	<div id="fiveSegmentSpinWheelSection" style="width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#001f3f; padding:8px 0 60px 0; margin-top:-10px;">
+			<!-- Result message above the arrow -->
+			<div id="fiveSegmentSpinResult" style="margin-bottom:2px; color:#ffe066; font-size:1.15em; font-weight:700; min-height:28px; text-align:center;"></div>
+			<!-- Arrow Indicator Above Wheel (rotated to point down, touching the wheel) -->
+			<div style="height:18px; display:flex; align-items:flex-end; justify-content:center; margin-bottom:-6px;">
+				<svg width="44" height="28" viewBox="0 0 44 32" style="transform: rotate(180deg); display:block;">
+					<polygon points="22,0 44,32 0,32" style="fill:#e53935;stroke:#fff;stroke-width:2;" />
+				</svg>
+			</div>
+			<canvas id="fiveSegmentSpinWheelCanvas" width="260" height="260" style="background:#fff; border-radius:50%; box-shadow:0 4px 24px #e5393533, 0 1.5px 12px #fff8; margin-bottom:14px; border:6px solid #e53935;"></canvas>
+			<div style="margin-top:12px; color:#fff; font-size:1.08em; font-weight:600; display:flex; align-items:center; justify-content:center; gap:8px;">
+				<label for="fiveSegmentStakeInput" style="margin-right:6px;">Enter Spin Amount:</label>
+				<input id="fiveSegmentStakeInput" type="number" min="50" value="50" style="width:90px; font-size:1em; border-radius:7px; border:2px solid #e53935; padding:3px 8px; background:#fff; color:#222; font-weight:bold; text-align:right;" placeholder="Ksh" />
+				<span style="margin-left:4px;">Ksh (min 50)</span>
+			</div>
+			<button id="fiveSegmentSpinBtn" style="margin-top:10px; background:linear-gradient(90deg,#e53935 60%,#fff 100%); color:#fff; font-size:1.18em; font-weight:700; border:none; border-radius:14px; padding:10px 36px; box-shadow:0 2px 12px #e5393555; cursor:pointer; letter-spacing:1px;">SPIN</button>
+		</div>
+
+		<!-- ...existing code... -->
+				<div id="modalBg" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.3); z-index:200; align-items:center; justify-content:center;">
+					<div id="modalContent" style="background:#fff; padding:28px 22px; border-radius:10px; min-width:260px; max-width:90vw; box-shadow:0 2px 16px #888; text-align:center; position:relative;">
+						<span id="closeModal" style="position:absolute; top:8ght:14px; font-size:1.3em; cursor:pointer; color:#888;">&times;</span>
+						<div id="modalBody"></div>
+					</div>
+				</div>
+			</div>
+
+		<style>
+			body { background:#c00; margin:0; font-family:sans-serif; min-height:100vh; }
+			.feature-btn {
+				flex: 1; min-width: 90px; padding: 10px 0 8px 0; margin: 6px 0;
+				background: #fff; color: #333; border: none; border-radius: 10px;
+				font-size: 0.98em; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px #e0e0e0;
+				display: flex; flex-direction: column; align-items: center; transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+				position: relative;
+			}b
+				font-size: 1.5em; margin-bottom: 2px; display: block;
+				background: linear-gradient(135deg, #f8ffae 0%, #43c6ac 100%);
+				border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+				box-shadow: 0 2px 8px #e0e0e0; margin-top: -4px; margin-bottom: 6px;
+			}
+			.small-icon {
+				font-size: 1.2em;
+    }
+});
+	// Gift Code: Go to giftcode.html
+	document.getElementById('giftBtn').onclick = function() {
+		window.location.href = 'giftcode.html';
+	};
+
+	// About: Go to about.html
+	document.getElementById('aboutBtn').onclick = function() {
+		window.location.href = 'about.html';
+	};
+
+	// Team: Go to invite.html
+	document.getElementById('teamBtn').onclick = function() {
+		window.location.href = 'invite.html';
+	};
+
+	// Tasks: Go to tasks.html
+	document.getElementById('tasksBtn').onclick = function() {
+		window.location.href = 'tasks.html';
+	};
+</script>
+/* ...existing code... */
+</style>
+<!-- 5-Segment Spin Wheel Section (under transaction marquee) -->
+<!-- (moved above) -->
+<nav class="bottom-nav">
+	<a href="dashboard.html" class="nav-btn nav-home"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></a>
+	<a href="invite.html" class="nav-btn nav-team"><span class="nav-icon">�</span><span class="nav-label">Team</span></a>
+	<a href="tasks.html" class="nav-btn nav-task"><span class="nav-icon">�️</span><span class="nav-label">Tasks</span></a>
+	<a href="profile.html" class="nav-btn nav-mine"><span class="nav-icon">👤</span><span class="nav-label">Mine</span></a>
+</nav>
+<style>
+	.bottom-nav {
+		position: fixed;
+		left: 0; right: 0; bottom: 0;
+		width: 100vw;
+		background: #fff;
+		box-shadow: 0 -2px 16px #0002;
+		display: flex;
+		justify-content: space-around;
+		align-items: center;
+		padding: 4px 0 2px 0;
+		z-index: 1000;
+	}
+	.nav-btn {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		background: #fff;
+		border: none;
+		border-radius: 10px;
+		box-shadow: 0 2px 8px #e0e0e0;
+		padding: 4px 10px 2px 10px;
+		margin: 0 1px;
+		text-decoration: none;
+		color: #333;
+		font-weight: 600;
+		font-size: 0.92em;
+		transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+	}
+	.nav-btn:hover, .nav-btn.active {
+		background: #f0f4ff;
+		color: #007bff;
+		box-shadow: 0 4px 16px #b3d1ff;
+	}
+	.nav-icon {
+		font-size: 1.2em;
+		margin-bottom: 1px;
+		display: block;
+		padding: 3px;
+	}
+	.nav-label {
+		font-size: 0.85em;
+		margin-top: 1px;
+		display: block;
+	}
+	.nav-home .nav-icon { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); border-radius: 50%; }
+	.nav-task .nav-icon { background: linear-gradient(135deg, #fcb69f 0%, #ffecd2 100%); border-radius: 50%; }
+	.nav-invite .nav-icon { background: linear-gradient(135deg, #cfd9df 0%, #e2ebf0 100%); border-radius: 50%; }
+	.nav-mine .nav-icon { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); border-radius: 50%; }
+</style>
+<script>
+// --- Banner Video Sync with Admin ---
+function setDashboardBannerFromStorage() {
+	var url = localStorage.getItem('dashboardBannerUrl') || 'https://www.w3schools.com/html/mov_bbb.mp4';
+	var video = document.getElementById('videoPreview');
+	var source = document.getElementById('defaultVideoSource');
+	if (video && source) {
+		if (source.src !== url) {
+			source.src = url;
+			video.load();
+		}
+	}
+}
+document.addEventListener('DOMContentLoaded', setDashboardBannerFromStorage);
+// --- 5-Segment Spin Wheel Logic ---
+const fiveSegmentPercentages = [10, 20, 30, 25, 15]; // Each segment's percentage
+function drawFiveSegmentSpinWheel(ctx, angle, highlightIdx = null) {
+	const n = fiveSegmentPercentages.length;
+	const radius = 120;
+	ctx.clearRect(0,0,260,260);
+	ctx.save();
+	ctx.translate(130,130);
+	ctx.rotate(angle);
+	for(let i=0;i<n;++i){
+		ctx.save();
+		ctx.beginPath();
+		ctx.moveTo(0,0);
+		ctx.arc(0,0,radius,2*Math.PI*i/n,2*Math.PI*(i+1)/n,false);
+		ctx.closePath();
+		ctx.fillStyle = i%2===0 ? '#fff' : '#e53935';
+		ctx.globalAlpha = (highlightIdx === i) ? 1 : 0.96;
+		ctx.shadowColor = i%2===0 ? '#e53935' : '#fff';
+		ctx.shadowBlur = (highlightIdx === i) ? 16 : 6;
+		ctx.fill();
+		ctx.restore();
+		// Draw percentage text
+		ctx.save();
+		ctx.rotate(Math.PI/n + 2*Math.PI*i/n);
+		ctx.textAlign='center';
+		ctx.font='bold 1.18em Segoe UI, Arial';
+		ctx.fillStyle= i%2===0 ? '#e53935' : '#fff';
+		let label = fiveSegmentPercentages[i] + '%';
+		ctx.shadowColor = i%2===0 ? '#fff' : '#e53935';
+		ctx.shadowBlur = 6;
+		ctx.fillText(label, radius*0.72, 10);
+		ctx.restore();
+	}
+	ctx.restore();
+	// Draw center
+	ctx.save();
+	ctx.translate(130,130);
+	ctx.beginPath();
+	ctx.arc(0,0,34,0,2*Math.PI);
+	ctx.fillStyle='#e53935';
+	ctx.shadowColor='#fff';
+	ctx.shadowBlur=10;
+	ctx.fill();
+	ctx.beginPath();
+	ctx.arc(0,0,22,0,2*Math.PI);
+	ctx.fillStyle='#fff';
+	ctx.shadowColor='#e53935';
+	ctx.shadowBlur=6;
+	ctx.fill();
+	ctx.restore();
+	// No arrow on canvas, fixed SVG above
+}
+// --- Account Balance Linked to Admin ---
+function getLoggedInUsername() {
+	try {
+		var user = JSON.parse(localStorage.getItem('loggedInUser'));
+		return user && user.username ? user.username : null;
+	} catch { return null; }
+}
+function getFiveSegmentBalance() {
+	var username = getLoggedInUsername();
+	if (!username) return 0;
+	var balances = JSON.parse(localStorage.getItem('userBalances') || '{}');
+	return parseInt(balances[username] || '0', 10);
+}
+function setFiveSegmentBalance(val) {
+	var username = getLoggedInUsername();
+	if (!username) return;
+	var balances = JSON.parse(localStorage.getItem('userBalances') || '{}');
+	balances[username] = val;
+	localStorage.setItem('userBalances', JSON.stringify(balances));
+	let el = document.getElementById('balanceValue');
+	if(el) el.textContent = Number(val).toLocaleString();
+}
+document.addEventListener('DOMContentLoaded',function(){
+	const canvas = document.getElementById('fiveSegmentSpinWheelCanvas');
+	if(!canvas) return;
+	const ctx = canvas.getContext('2d');
+	let angle = 0;
+	drawFiveSegmentSpinWheel(ctx, angle);
+	let stakeInput = document.getElementById('fiveSegmentStakeInput');
+	if(stakeInput){
+		stakeInput.addEventListener('input', function(){
+			drawFiveSegmentSpinWheel(ctx, angle);
+		});
+	}
+	setFiveSegmentBalance(getFiveSegmentBalance());
+	document.getElementById('fiveSegmentSpinBtn').onclick = function(){
+		let stake = parseInt(document.getElementById('fiveSegmentStakeInput').value);
+		let balance = getFiveSegmentBalance();
+		if (isNaN(stake) || stake < 50) {
+			document.getElementById('fiveSegmentSpinResult').textContent = 'Minimum stake is Ksh 50';
+			return;
+		}
+		if (stake > balance) {
+			document.getElementById('fiveSegmentSpinResult').textContent = 'Insufficient balance!';
+			return;
+		}
+		document.getElementById('fiveSegmentSpinResult').textContent = '';
+		setFiveSegmentBalance(balance - stake);
+		// Pick outcome
+		let outcomeIdx = Math.floor(Math.random() * fiveSegmentPercentages.length);
+		let spins = 6 + Math.floor(Math.random() * 2);
+		let finalAngle = 2 * Math.PI * (fiveSegmentPercentages.length - outcomeIdx) / fiveSegmentPercentages.length + 2 * Math.PI * spins;
+		let start = angle;
+		let duration = 1800 + Math.random() * 400;
+		let startTime = null;
+		function animateWheel(ts) {
+			if (!startTime) startTime = ts;
+			let elapsed = ts - startTime;
+			let t = Math.min(elapsed / duration, 1);
+			let ease = t < 0.5 ? 4 * t * t * t : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1;
+			angle = start + (finalAngle - start) * ease;
+			let idx = Math.floor((fiveSegmentPercentages.length - ((angle / (2 * Math.PI)) % 1) * fiveSegmentPercentages.length) % fiveSegmentPercentages.length);
+			drawFiveSegmentSpinWheel(ctx, angle, idx);
+			if (t < 1) {
+				requestAnimationFrame(animateWheel);
+			} else {
+				let percent = fiveSegmentPercentages[outcomeIdx];
+				let win = Math.round(stake * percent / 100);
+				if (win > 0) {
+					setFiveSegmentBalance(getFiveSegmentBalance() + win);
+					document.getElementById('fiveSegmentSpinResult').innerHTML = `<span style='color:#4caf50;'>🎉 Congratulations! You won <b>Ksh ${win}</b> (${percent}% of your stake)!</span>`;
+				} else {
+					document.getElementById('fiveSegmentSpinResult').innerHTML = `<span style='color:#fff;'>No win. Try again!</span>`;
+				}
+				drawFiveSegmentSpinWheel(ctx, finalAngle, outcomeIdx);
+			}
+		}
+		requestAnimationFrame(animateWheel);
+	};
+});
+</script>
+<!-- ...existing code... -->
+</html>

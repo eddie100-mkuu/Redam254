@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #0a2342;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 400px;
+            margin: 60px auto;
+            background: #fff;
+            padding: 36px 30px 30px 30px;
+            border-radius: 18px;
+            box-shadow: 0 4px 32px #001f3f44, 0 1.5px 12px #4fc3f755;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -60px; left: -60px;
+            width: 180px; height: 180px;
+            background: radial-gradient(circle at 60% 40%, #4fc3f7cc 0%, #fff0 80%);
+            z-index: 0;
+        }
+        .container::after {
+            content: '';
+            position: absolute;
+            bottom: -60px; right: -60px;
+            width: 160px; height: 160px;
+            background: radial-gradient(circle at 40% 60%, #0074d9bb 0%, #fff0 80%);
+            z-index: 0;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 24px;
+            color: #fff;
+            font-size: 2.1em;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            background: linear-gradient(90deg, #4fc3f7 30%, #0074d9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+            text-shadow: 0 4px 24px #0074d955, 0 1.5px 6px #4fc3f755;
+            position: relative;
+            z-index: 1;
+        }
+        input[type="text"], input[type="Phone Number"], input[type="password"] {
+            width: 100%; padding: 12px; margin: 8px 0 16px 0; border: 1.5px solid #0074D9; border-radius: 8px;
+            background: #f8faff; color: #222; font-size: 1.13em; font-weight: bold;
+            box-shadow: 0 2px 8px #0074d922;
+        }
+        button {
+            width: 100%; padding: 14px; background: linear-gradient(90deg,#0074D9 60%,#005bea 100%);
+            color: #fff; border: none; border-radius: 8px; font-size: 1.18em; font-weight: 900; cursor: pointer;
+            box-shadow: 0 4px 16px #0074d955, 0 1.5px 6px #4fc3f755;
+            letter-spacing: 1.5px;
+            transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+            margin-top: 8px;
+            z-index: 1;
+        }
+        button:hover {
+            background: linear-gradient(90deg,#005bea 60%,#0074D9 100%);
+            box-shadow: 0 8px 32px #0074d955;
+            transform: scale(1.03);
+        }
+        .link { text-align: center; margin-top: 16px; font-weight: bold; }
+        .link a { color: #0074d9; text-decoration: none; font-weight: bold; }
+        .link a:hover { text-decoration: underline; color: #4fc3f7; }
+        label { font-weight: bold; color: #0074d9; }
+        #message { font-weight: bold; font-size: 1.08em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="text-align:center; margin-bottom: 18px;">
+            <img src="https://www.w3schools.com/html/pic_trulli.jpg" alt="Redam Logo" style="height: 60px; border-radius: 10px; box-shadow: 0 2px 8px #333;">
+        </div>
+        <h2>Register</h2>
+        <form id="registerForm">
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="text" id="phone" placeholder="Phone number" required>
+            <input type="password" id="password" placeholder="Enter password" required>
+            <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+            <input type="text" id="inviter" placeholder="Invited by (username)" style="margin-bottom: 10px;" readonly>
+
+            <div style="margin: 12px 0 8px 0;">
+                <label for="captchaInput" style="color:#0074d9;font-weight:bold;display:block;margin-bottom:6px;text-align:left;">Verification:</label>
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <canvas id="captchaCanvas" width="120" height="44" style="border-radius:8px;box-shadow:0 2px 8px #0074d922;background:#e3e9f7;cursor:pointer;flex-shrink:0;"></canvas>
+                    <input type="text" id="captchaInput" placeholder="Enter code here" required style="width:120px;flex-shrink:0;margin-left:8px;border:1.5px solid #0074d9;border-radius:6px;padding:10px 8px;font-size:1em;font-weight:bold;">
+                </div>
+            </div>
+            <button type="submit">Register</button>
+        </form>
+        <div id="message" style="text-align:center;margin-top:10px;"></div>
+        <div class="link">
+            Already have an account? <a href="login.html">Login</a>
+        </div>
+    </div>
+</body>
+<script>
+// Autofill inviter from URL parameter
+function getQueryParam(param) {
+    var params = new URLSearchParams(window.location.search);
+    return params.get(param);
+}
+var inviterFromUrl = getQueryParam('inviter');
+if (inviterFromUrl) {
+    var inviterInput = document.getElementById('inviter');
+    inviterInput.value = inviterFromUrl;
+}
+// --- CAPTCHA GENERATION ---
+function randomCaptchaText(length) {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let text = '';
+    for (let i = 0; i < length; ++i) {
+        text += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return text;
+}
+let captchaCode = '';
+function drawCaptcha() {
+    const canvas = document.getElementById('captchaCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    // Random background color
+    const bgColors = ['#e3e9f7','#f7e3e3','#e3f7e6','#f7f3e3','#e3e3f7'];
+    ctx.fillStyle = bgColors[Math.floor(Math.random()*bgColors.length)];
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    // Generate code
+    captchaCode = randomCaptchaText(5);
+    // Draw text with random font, color, rotation, and stroke
+    const fonts = ['bold 28px Arial','italic bold 28px Segoe UI','bold 30px Courier New','bold 26px Verdana','bold 28px Times New Roman'];
+    for(let i=0;i<captchaCode.length;++i){
+        ctx.save();
+        ctx.font = fonts[Math.floor(Math.random()*fonts.length)];
+        let x = 16 + i*20 + Math.random()*4;
+        let y = 32 + Math.random()*4;
+        let angle = (Math.random()-0.5)*0.45;
+        ctx.translate(x,y);
+        ctx.rotate(angle);
+        // Stroke
+        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = '#222';
+        ctx.strokeText(captchaCode[i],0,0);
+        // Fill
+        ctx.fillStyle = `hsl(${Math.random()*360},80%,40%)`;
+        ctx.fillText(captchaCode[i],0,0);
+        ctx.restore();
+    }
+    // Add random lines for complexity
+    for(let i=0;i<4;++i){
+        ctx.beginPath();
+        ctx.moveTo(Math.random()*canvas.width,Math.random()*canvas.height);
+        ctx.lineTo(Math.random()*canvas.width,Math.random()*canvas.height);
+        ctx.strokeStyle = `rgba(${Math.floor(Math.random()*255)},${Math.floor(Math.random()*255)},${Math.floor(Math.random()*255)},0.7)`;
+        ctx.lineWidth = 1.5+Math.random()*1.5;
+        ctx.stroke();
+    }
+    // Add random dots
+    for(let i=0;i<18;++i){
+        ctx.beginPath();
+        ctx.arc(Math.random()*canvas.width,Math.random()*canvas.height,1+Math.random()*1.5,0,2*Math.PI);
+        ctx.fillStyle = `rgba(${Math.floor(Math.random()*255)},${Math.floor(Math.random()*255)},${Math.floor(Math.random()*255)},0.6)`;
+        ctx.fill();
+    }
+}
+document.addEventListener('DOMContentLoaded',function(){
+    drawCaptcha();
+    document.getElementById('captchaCanvas').onclick = drawCaptcha;
+});
+
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var username = document.getElementById('username').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var password = document.getElementById('password').value.trim();
+    var confirmPassword = document.getElementById('confirmPassword').value.trim();
+    var inviter = document.getElementById('inviter').value.trim();
+    var captchaInput = document.getElementById('captchaInput').value.trim().toUpperCase();
+    var messageDiv = document.getElementById('message');
+    if (!username || !phone || !password || !confirmPassword || !captchaInput) {
+        messageDiv.style.color = 'red';
+        messageDiv.textContent = 'Please fill in all fields.';
+        return;
+    }
+    if (captchaInput !== captchaCode) {
+        messageDiv.style.color = 'red';
+        messageDiv.textContent = 'Incorrect verification code. Please try again.';
+        drawCaptcha();
+        return;
+    }
+    if (password !== confirmPassword) {
+        messageDiv.style.color = 'red';
+        messageDiv.textContent = 'Passwords do not match.';
+        return;
+    }
+    // Get all users from localStorage
+    var users = JSON.parse(localStorage.getItem('users') || '[]');
+    // Check if username or phone already exists
+    var usernameExists = users.some(function(u) { return u.username === username; });
+    var phoneExists = users.some(function(u) { return u.phone === phone; });
+    if (usernameExists) {
+        messageDiv.style.color = 'red';
+        messageDiv.textContent = 'The username already exists.';
+        return;
+    }
+    if (phoneExists) {
+        messageDiv.style.color = 'red';
+        messageDiv.textContent = 'The phone number already exists.';
+        return;
+    }
+    // Allocate a unique user ID
+    var lastUserId = parseInt(localStorage.getItem('lastUserId') || '0', 10);
+    var newUserId = lastUserId + 1;
+    localStorage.setItem('lastUserId', newUserId);
+    // Add new user to users array
+    var newUser = {
+        userId: newUserId,
+        username: username,
+        phone: phone,
+        password: password,
+        inviter: inviter,
+        status: 'Active'
+    };
+    users.push(newUser);
+    localStorage.setItem('users', JSON.stringify(users));
+    // Simulate success (replace with real backend logic as needed)
+    messageDiv.style.color = 'green';
+    if (inviter) {
+        messageDiv.textContent = 'Account created successfully! Invited by: ' + inviter + '. Redirecting to login...';
+    } else {
+        messageDiv.textContent = 'Account created successfully! Redirecting to login...';
+    }
+    document.getElementById('registerForm').reset();
+    drawCaptcha();
+    setTimeout(function() {
+        window.location.href = 'login.html';
+    }, 1500);
+});
+</script>
+</script>
+</html>
